@@ -236,7 +236,34 @@ const navItems = [
         background: #efe9df;
       }
 
-      article { overflow-wrap: break-word; }
+      article { overflow-wrap: anywhere; }
+      article table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        margin: 1.25rem 0;
+        border-collapse: collapse;
+        font-size: .94rem;
+        line-height: 1.6;
+        overflow-wrap: normal;
+      }
+      article th, article td {
+        padding: .62rem .72rem;
+        border: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        min-width: 6.5rem;
+      }
+      article th { background: var(--bg-soft); white-space: nowrap; }
+      article td code { white-space: nowrap; }
+      article a > img { cursor: zoom-in; display: block; margin: 1.6rem auto .5rem; }
+      article p:has(> a > img) + p > em:only-child {
+        display: block;
+        color: var(--muted);
+        text-align: center;
+        font-size: .92rem;
+        line-height: 1.6;
+      }
 
       article img {
         max-width: 100%;
