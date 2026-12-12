@@ -63,11 +63,20 @@ if (mode === '--public') {
     const url = new URL(path, host);
     assert.equal(url.origin, host);
     const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(15000) });
-    assert.equal(response.status, 200, 'Unexpected status: ' + path);
+    assert.equal(response.status, 200, 'Unexpected status: ' + url.href);
     const body = Buffer.from(await response.arrayBuffer());
-    assert(body.equals(data), 'Public bytes differ: ' + path);
+    assert(body.equals(data), 'Public bytes differ: ' + url.href);
   }
-  for (const [path, data] of targets) await compare(origin, path, data);
-  await compare('https://www.tingxueren.com', route, targets.get(route));
-  console.log('Public HTTPS OK: %d exact matches including www article', targets.size + 1);
+  async function checkHost(host, files) {
+    for (const [path, data] of files) await compare(host, path, data);
+    console.log('Public HTTPS OK: %s (%d exact matches)', host, files.size);
+  }
+
+  const results = await Promise.allSettled([
+    checkHost(origin, targets),
+    checkHost('https://tingxueren.github.io', targets),
+    checkHost('https://www.tingxueren.com', new Map([[route, targets.get(route)]])),
+  ]);
+  const errors = results.filter(result => result.status === 'rejected').map(result => result.reason);
+  if (errors.length) throw new AggregateError(errors, 'Public site verification failed');
 }

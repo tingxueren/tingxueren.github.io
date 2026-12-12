@@ -13,11 +13,11 @@ description: 维护 tingxueren.com 的 Astro 个人博客。用于本仓库的�
 
 | 分支 | 用途 |
 | --- | --- |
-| `astro-migration` | Astro 源码、文章、主题、流程和本 Skill。向此分支推送会启动发布流程 |
-| `site-artifacts` | Actions 生成的静态文件，只读核验 |
+| `astro-migration` | Astro 源码、文章、主题、流程和本 Skill。推送一次，同时触发个人域名和 GitHub Pages 发布 |
+| `site-artifacts` | 供 VPS 同步的静态文件，只读核验 |
 | `hexo`、`master` | 旧源码和旧静态站。不要依据默认分支猜测正式站版本 |
 
-首次获取仓库时用 `git clone --branch astro-migration https://github.com/tingxueren/tingxueren.github.io.git`。已有工作区分支不符或有无关修改时，另建干净副本。不要重置现有工作区。旧 GitHub Pages 与正式站各自独立。
+首次获取仓库时用 `git clone --branch astro-migration https://github.com/tingxueren/tingxueren.github.io.git`。已有工作区分支不符或有无关修改时，另建干净副本。不要重置现有工作区。两个入口使用同一份构建。页面和资源用根相对路径，保留个人域名作为规范网址。
 
 ## 2. 写作与维护
 
@@ -51,4 +51,4 @@ node skills/tingxueren-blog/scripts/check-post.mjs 2026/12/12/hangzhou-telecom-i
 
 ## 4. 发布与验收
 
-执行发布、核对线上状态或处理异常时，读[发布检查单](references/release.md)。只读排查不触发部署。报告已预览、已推送、已构建、已部署和已验证中有证据的步骤，列出未验证的部分。更新流程时同步校对本说明与仓库脚本，保持项目内一份 Skill。
+执行发布、核对任一入口的线上状态或处理异常时，读[发布检查单](references/release.md)。只读排查不触发部署。区分源码已推送、构建完成、各端已部署和公网已核验。分别报告 VPS 与 GitHub Pages 的进度及未验证项。更新流程时同步校对本说明与仓库脚本，保持项目内一份 Skill。

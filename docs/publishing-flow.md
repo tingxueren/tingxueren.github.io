@@ -45,11 +45,19 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:14627:127.0.0.1:14627 my-blog-ho
 
 ## 正式发布
 
-- 确认预览与公开范围后，只暂存所需文章、图片和相关修改。检查 `git diff --cached --stat` 与 `git diff --cached --check`，复核实际差异。
-- 推送到 `astro-migration` 即触发发布。Actions 按锁文件构建，用 `node scripts/check-site.mjs` 校验重复路径、草稿、文章、RSS、站点地图和资源。通过后才更新 `site-artifacts`。
-- 独立部署端定时读取产物，核对源版本、文件摘要和本机 HTTPS 响应，主站通过后同步镜像。节点清单、凭证、备份与恢复命令保存在私有运维环境中。公开仓库不再存放直连服务器的脚本或通知对象。
-- 发布成功后在正式域名复查首页、文章、图片和 RSS。Actions 成功仅表明产物生成成功，仍需确认服务器的部署结果。
+确认预览与两端的公开范围后，只暂存本次文件。检查 `git diff --cached --stat`、`git diff --cached --check` 及实际差异。向 `astro-migration` 推送一次即可。保留默认分支和历史分支，不向它们复制文章。
+
+[发布工作流](../.github/workflows/deploy.yml)的 `build` 任务按锁文件构建，检查路径、草稿、题图、RSS、站点地图和资源。通过后上传一份 `astro-dist`，两项发布任务独立下载它。
+
+| 任务 | 读者入口 | 如何上线 |
+| --- | --- | --- |
+| `vps` | [个人域名](https://www.tingxueren.com/) | 写入 `site-artifacts`，由独立部署端定时拉取，校验版本、文件摘要和 HTTPS，随后同步镜像 |
+| `pages` | [GitHub Pages](https://tingxueren.github.io/) | 使用 `github-pages` 环境部署同一批静态文件，不经过 VPS |
+
+两个入口都能独立浏览。站内页面和资源使用根相对路径，canonical、分享地址、RSS 条目和站点地图统一指向 `https://tingxueren.com`。Pages 使用 GitHub Actions 作为发布源，环境只允许 `astro-migration` 分支。保持 Pages 自定义域名为空，勿将个人域名指向 Pages。
+
+按[发布检查单](../skills/tingxueren-blog/references/release.md)分别核验两端。两边的完成时间可能不同。服务器同步通知只覆盖服务器端，节点清单、凭证和恢复命令留在私有运维环境。
 
 ## 失败处理
 
-构建失败时修正源文件重新提交。单台部署检查失败会恢复原目录，下轮重试。需要撤下内容时，先联系维护人暂停部署，在源分支提交更正并复核新版，不直接修改产物分支或在线目录。删除文件并不能清除公开 Git 历史，若泄露了密钥应立即撤销并轮换。
+构建检查失败时两端都不会发布。单个发布任务失败时另一端可能已经更新，先核对源码提交和两个任务的状态。重试前确认工作流仍对应源分支最新版本，避免发布旧内容。服务器单节点校验失败由部署端恢复并重试。内容需更正或撤下时，在源分支修订并重新核对两个入口。删除文件不能清除公开历史，若凭证泄露需立即撤销和轮换。
