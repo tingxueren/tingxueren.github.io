@@ -1,0 +1,4 @@
+interface:
+  display_name: "tingxueren.com 博客维护"
+  short_description: "维护个人博客文章和主题，预览正式页面，核验构建与上线结果"
+  default_prompt: "用 $tingxueren-blog 检查这篇文章和截图，先给我看正式主题预览。"
