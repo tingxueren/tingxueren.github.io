@@ -164,9 +164,9 @@ VPS(VDS)或独立主机安装LNMP(Nginx、MySQL、PHP、phpMyAdmin)生产环境�
 
 iptables 是 linux 的防火墙，为了 vps 的安全必须按照一定的规则过滤进出 vps 的
 数据，准许必要的端口开放，关掉非必要的端口，减少被攻击的可能性。一般来说开放
-ssh，ftp，http，https，mysql，openvpn 的端口即可，这个是我的 iptables 设置的[脚本](/codes/iptables_init.sh)。
+ssh，ftp，http，https，mysql，openvpn 的端口即可，这是我当年的 [iptables 脚本（纯文本）](/codes/iptables_init.sh.txt)。
 
-
+> 2026 年 12 月，我从互联网档案馆找回了这个脚本，并把原来的网段换成了示例值。脚本会清空现有防火墙规则，直接运行可能导致远程连接中断。
 
 ## 参考资料
 
