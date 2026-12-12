@@ -2,7 +2,7 @@
 
 - 抽样URL数: 200
 - 页面URL数: 32
-- 静态资源数: 33
+- 静态资源数: 34
 - 非200数量: 0
 
 ## 抽样明细(前220条)
@@ -67,6 +67,7 @@
 - [200] /images/social/pinterest.png (asset)
 - [200] /images/social/rss.png (asset)
 - [200] /images/social/twitter.png (asset)
+- [200] /robots.txt (asset)
 - [200] /rss.xml (asset)
 - [200] /sitemap-0.xml (asset)
 - [200] /sitemap-index.xml (asset)
@@ -205,7 +206,6 @@
 - [200] /2012/08/05/hellow-world/ (page-repeat)
 - [200] /2012/08/05/new-blog-with-octopress/ (page-repeat)
 - [200] /2012/08/05/zao-an-,shi-jie/ (page-repeat)
-- [200] /2012/08/07/shelljiao-ben-fen-xiang/ (page-repeat)
 
 ## 结论
 - 抽样均为 200，未发现资源缺失。

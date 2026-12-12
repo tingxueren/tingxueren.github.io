@@ -7,7 +7,7 @@
 - [x] 静态资源迁移：`source/*`（排除 `_posts`）同步至 `public/*`
 - [x] URL 对齐：文章 `/YYYY/MM/DD/title/`、分页 `/page/N/`、归档 `/archives/`、标签 `/tags/`
 - [x] 输出重定向片段：`nginx_rewrite.conf`
-- [x] 功能实现：首页、文章页、归档页、标签页、分页、RSS、sitemap、robots、代码高亮
+- [x] 功能实现：首页、文章页、归档页（按“年-月”分组）、标签页、分页、RSS、sitemap、robots、代码高亮
 - [x] 发布脚本：`scripts/deploy.sh`（rsync 发布、发布前备份、回滚）
 - [x] 本地构建验证：`npm run build` 成功
 - [x] `validation_report.md`：抽样 200 URL 做状态码/资源检查
@@ -20,8 +20,7 @@
 
 ## 需要人工确认的问题
 1. 是否需要按 Next 主题样式进行视觉复刻（当前默认不复刻，仅保证信息架构与 URL）。
-2. 归档页是否必须按“年-月”两级展开（当前默认按年分组）。
-3. nginx 是否保留历史 `atom.xml` 入口（已提供 rewrite 到 `/rss.xml`）。
+2. nginx 是否保留历史 `atom.xml` 入口（已提供 rewrite 到 `/rss.xml`）。
 
 ## 一键执行
 ```bash
