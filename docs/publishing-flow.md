@@ -6,7 +6,8 @@
 
 1. 在 `src/content/blog/` 新建 Markdown 文件。沿用已有文章的日期与链接格式，保留已发布文章的永久链接。
 2. 公开图片放在 `public/assets/blog/<slug>/`，正文引用 `/assets/blog/<slug>/图名.png`。逐张核对账号、设备标识、地址栏、二维码和图像元数据。
-3. 正文不重复写一级标题。以下示例的日期使用北京时间。
+3. 按[题图指南](../skills/tingxueren-blog/references/covers.md)为新文章生成水墨题图。将成图放入文章图片目录，填写题图路径和画面描述。
+4. 正文不重复写一级标题。以下示例的日期使用北京时间。
 
 ```yaml
 ---
@@ -17,6 +18,8 @@ tags: [技术]
 categories: [技术]
 slug: example
 legacyPath: 2026/12/12/example
+coverImage: /assets/blog/example/cover-ink.webp
+coverAlt: 一艘送信的小船正从桥洞下驶出。
 draft: true
 ---
 ```

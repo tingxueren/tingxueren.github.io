@@ -8,6 +8,8 @@ slug: install-goagent3-dot-0-in-ubuntu12-dot-04
 legacyPath: 2013/07/02/install-goagent3-dot-0-in-ubuntu12-dot-04
 comments: true
 draft: false
+coverImage: "/assets/blog/install-goagent3-dot-0-in-ubuntu12-dot-04/cover-ink.webp"
+coverAlt: "一只红风筝飞过江南屋顶。"
 ---
 
 最近 goagent 升级了, 从 2.x 升级到了 3.0 速度貌似没太大的变化，但是感觉稳定了不少。最重要的变化莫过于原来是基于 python2.7 的，新版的直接依赖 python3.3,感觉真的是有点激进了。windows 下用没有任何问题，作者直接在安装包中打包了个精简版本的 python3，但是自己常用的 ubuntu 12.04 还没有安装 python3 还是要自己手动安装下的。具体的步骤可以参考官网的[wiki](https://code.google.com/p/goagent/wiki/GoAgent_Linux), 在按照上面的步骤安装的时候还遇到点小问题，下面是解决的过程。

@@ -8,6 +8,8 @@ slug: shelljiao-ben-fen-xiang
 legacyPath: 2012/08/07/shelljiao-ben-fen-xiang
 comments: true
 draft: false
+coverImage: "/assets/blog/shelljiao-ben-fen-xiang/cover-ink.webp"
+coverAlt: "长卷上的墨迹沿竹管流淌。"
 ---
 
 用着 linux 免不了要和 shell 打交道，shell 是个很强大的工具，内置了多有用的程序，配合着 linux 的管道机制，可以将这些小工具组合成各种各样的脚本，为你服务。下面简单的介绍并分享我的几个小脚本。

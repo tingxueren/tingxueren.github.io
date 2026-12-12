@@ -14,7 +14,8 @@ slug: nginx-subpath-pitfalls
 legacyPath: 2026/02/28/nginx-subpath-pitfalls
 comments: true
 draft: false
-coverImage: /assets/blog/nginx-subpath-pitfalls/cover.png
+coverImage: "/assets/blog/nginx-subpath-pitfalls/cover-ink.webp"
+coverAlt: "庭院里月洞门层层相套，远处有一把红伞。"
 ---
 
 > **摘要**：记录一次 Nginx 反向代理子路径部署的完整踩坑过程。从 `root_path` 的误解，到 Nginx 重定向的弯路，最终发现**相对路径才是王道**。

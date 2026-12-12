@@ -10,6 +10,8 @@ slug: 为-blog-添加-https-证书
 legacyPath: 2016/11/05/为-blog-添加-https-证书
 comments: false
 draft: false
+coverImage: "/assets/blog/为-blog-添加-https-证书/cover-ink.webp"
+coverAlt: "封蜡信件、铜锁和钥匙摆在一起。"
 ---
 
 静极思动，今天小小的折腾了一下，给 blog 添加了 https 证书。

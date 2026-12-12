@@ -8,6 +8,8 @@ slug: tar-pai-chu-zhi-ding-mu-lu
 legacyPath: 2013/03/06/tar-pai-chu-zhi-ding-mu-lu
 comments: true
 draft: false
+coverImage: "/assets/blog/tar-pai-chu-zhi-ding-mu-lu/cover-ink.webp"
+coverAlt: "布包裹着一叠蓝皮书，一本红书单独留在外面。"
 ---
 
 很久没有写 blog 了感觉 blog 已经荒废了。上一篇文章在 2012 年底，现在都 2013 年了，2 个多月就这么过去了。在这两个多月从大部分时间在家过年什么都没有做，一直在歇着。1 月底的时候 yardvps 打 5 折， 把 blog 迁移到了这个新的 vps 了，感觉运行很稳定，价格还是很实惠的。blog 搬家没有遇到什么问题，但是今天在用 tar 备份网站的时候遇到点问题，如何排除指定的目录。

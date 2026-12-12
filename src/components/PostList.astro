@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { dateOf, getPostUrl, readTime } from '../utils/blog.js';
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'blog'>[] }
+const { posts } = Astro.props;
+---
+<ol class="entries" role="list">
+  {posts.map((post) => (
+    <li>
+      <time datetime={dateOf(post).replaceAll('.', '-')}>{dateOf(post)}</time>
+      <div class="entry">
+        <h3><a href={getPostUrl(post)}>{post.data.title}</a></h3>
+        <div class="notes">
+          {post.data.tags.slice(0, 3).map(tag =>
+            <a href={`/tags/${encodeURIComponent(tag)}/`}><span>#</span>{tag}</a>
+          )}
+          <span class="mins"><Icon name="clock" size={13} /> {readTime(post)} 分钟</span>
+        </div>
+      </div>
+      <Icon name="enter" size={19} />
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol { list-style:none; padding:0; margin:0; }
+  li { display:grid; grid-template-columns:140px 1fr auto; gap: 12px; align-items:baseline; position:relative; padding:30px 0; border-bottom:1px solid var(--line); }
+  time { font-size:14px; letter-spacing:.02em; color:var(--quiet) }
+  h3 { font: 650 clamp(18px,1.42vw,21px)/1.55 "Times New Roman", var(--serif); text-wrap:balance; letter-spacing:.012em; margin:0; }
+  h3 a {word-break:auto-phrase}
+  h3 a::after { content:""; position:absolute; inset:0; }
+  .entry { padding-right:24px; }
+  .notes { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-top:10px; font-size:13px; color:var(--quiet); }
+  .notes a { position:relative; }
+  .notes a span { color:var(--fine); margin-right:3px; }
+  .mins { display:flex; gap:5px; align-items:center; }
+  .notes a + .mins { border-left:1px solid var(--line); padding-left:16px; line-height:1; }
+  li > :global(svg) { color:var(--fine); align-self:center; transition:transform .2s, color .2s; }
+  li:has(h3 a:hover) > :global(svg) { transform:translate(2px,-2px); color:var(--accent); }
+  @media (max-width:900px) { li { grid-template-columns:110px 1fr auto; } }
+  @media (max-width:700px) {
+    li { grid-template-columns:1fr 18px; padding:21px 0; gap:9px; }
+    time { font-size:12px; }
+    .entry { grid-column:1/-1; padding:0; }
+    li > :global(svg) { grid-area:1/2; width:15px; height:15px; }
+    .notes { gap:6px 11px; font-size:12px; }
+    .notes a + .mins { padding-left:11px }
+  }
+</style>

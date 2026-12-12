@@ -8,6 +8,8 @@ slug: jian-yi-http-proxy-da-jian
 legacyPath: 2014/01/10/jian-yi-http-proxy-da-jian
 comments: true
 draft: false
+coverImage: "/assets/blog/jian-yi-http-proxy-da-jian/cover-ink.webp"
+coverAlt: "水乡两岸由一座石拱桥相连，船从桥下驶过。"
 ---
 
 最近学校的网络超级的不爽，原来上下行都能达到几十M的网速被生生的限制为下行3M，上行0.3M不说而且屏蔽了很多网站，使用的手段相当的龌龊，直接在出口路由上将网站直接指向了127.0.0.1，十分的郁闷。我的迅雷会员算是废了，无法在线看视频了，WTF。

@@ -1,346 +1,78 @@
 ---
-const {
-  title,
-  description = 'reading && thinking',
-  currentPath = Astro.url?.pathname ?? '/'
-} = Astro.props;
+import '../styles/base.css';
+import Icon from '../components/Icon.astro';
 
-const pageTitle = title || 'tingxueren.com';
+const { title = '听雪人 · tingxueren.com', description = '听雪人的个人博客，记录技术实践与生活随笔。', coverImage, coverAlt } = Astro.props;
+const currentPath = Astro.url.pathname;
 const canonical = new URL(currentPath, Astro.site ?? Astro.url).toString();
-const navItems = [
-  { href: '/', label: '首页' },
-  { href: '/archives/', label: '归档' },
-  { href: '/tags/', label: '标签' },
-  { href: '/rss.xml', label: 'RSS' }
+const nav = [
+  { href: '/', label: '首页', active: currentPath === '/' || currentPath.startsWith('/page/') },
+  { href: '/archives/', label: '归档', active: currentPath.startsWith('/archives/') },
+  { href: '/tags/', label: '标签', active: currentPath.startsWith('/tags/') }
 ];
 ---
+<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap"
-    />
-    <style is:global>
-      :root {
-        --bg-page: #f9f6f1;
-        --bg-paper: #fdfbf7;
-        --bg-soft: #f3efe8;
-        --line: #e5dfd4;
-        --line-strong: #d7d0c4;
-        --text: #2b2b2b;
-        --muted: #666666;
-        --link: #1e429f;
-        --link-hover: #18337e;
-        --code-bg: #f4efe6;
-        --radius-lg: 18px;
-        --radius-md: 12px;
-        --radius-sm: 8px;
-      }
-
-      * { box-sizing: border-box; }
-
-      html, body {
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        color: var(--text);
-        background:
-          radial-gradient(circle at 8% -14%, rgba(200, 183, 150, 0.16), transparent 36%),
-          radial-gradient(circle at 100% 0%, rgba(163, 176, 208, 0.14), transparent 30%),
-          var(--bg-page);
-        font-family: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-        line-height: 1.75;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-      }
-
-      .container {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 28px 18px 56px;
-      }
-
-      .site-header,
-      .site-main,
-      .site-footer {
-        border: 1px solid var(--line);
-        border-radius: var(--radius-lg);
-        background: var(--bg-paper);
-        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
-      }
-
-      .site-header {
-        padding: 24px 26px 20px;
-      }
-
-      .site-main {
-        margin-top: 14px;
-        padding: 26px;
-      }
-
-      .site-footer {
-        margin-top: 14px;
-        padding: 14px 26px;
-        color: var(--muted);
-        font-size: .9rem;
-      }
-
-      .brand {
-        margin: 0;
-        font-size: clamp(2rem, 3.3vw, 2.55rem);
-        letter-spacing: .02em;
-        font-family: "Instrument Serif", "STSong", serif;
-        font-weight: 400;
-      }
-
-      .brand a {
-        color: var(--text);
-        text-decoration: none;
-      }
-
-      .tagline {
-        margin: 6px 0 0;
-        color: var(--muted);
-        font-size: .95rem;
-      }
-
-      nav {
-        margin-top: 17px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      a {
-        color: var(--link);
-        text-decoration: none;
-        transition: color .18s ease, background-color .18s ease, border-color .18s ease;
-      }
-
-      a:hover { color: var(--link-hover); }
-
-      nav a {
-        color: var(--text);
-        padding: 6px 11px;
-        border-radius: 999px;
-        border: 1px solid transparent;
-      }
-
-      nav a:hover {
-        border-color: var(--line);
-        background: var(--bg-soft);
-      }
-
-      nav a.active {
-        border-color: var(--line-strong);
-        background: var(--bg-soft);
-      }
-
-      h1,h2,h3 {
-        margin: 0 0 .78em;
-        line-height: 1.35;
-        color: var(--text);
-      }
-
-      h1 {
-        font-size: clamp(1.6rem, 3vw, 2rem);
-        font-family: "Instrument Serif", "STSong", serif;
-        font-weight: 400;
-      }
-
-      h2 {
-        margin-top: 1.65em;
-        font-size: 1.28rem;
-      }
-
-      h3 {
-        margin-top: 1.4em;
-        font-size: 1.05rem;
-      }
-
-      p { margin: .85em 0; }
-
-      ul, ol { padding-left: 1.35rem; }
-      li + li { margin-top: .45em; }
-
-      hr {
-        border: 0;
-        border-top: 1px solid var(--line);
-        margin: 1.9rem 0;
-      }
-
-      .meta {
-        color: var(--muted);
-        font-size: .9rem;
-      }
-
-      .post-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: grid;
-        gap: 10px;
-      }
-
-      .post-list li {
-        padding: 13px 14px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius-md);
-        background: #fffdfa;
-        transition: border-color .16s ease, background-color .16s ease;
-      }
-
-      .post-list li:hover {
-        border-color: var(--line-strong);
-        background: #fffcf8;
-      }
-
-      .post-list li a {
-        color: var(--text);
-        font-weight: 600;
-      }
-
-      .post-list li a:hover {
-        color: var(--link);
-      }
-
-      .pager {
-        margin-top: 16px;
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .pager a,
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 12px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: var(--bg-soft);
-      }
-
-      .pager a:hover,
-      .pill:hover {
-        border-color: var(--line-strong);
-        background: #efe9df;
-      }
-
-      article { overflow-wrap: anywhere; }
-      article table {
-        display: block;
-        max-width: 100%;
-        overflow-x: auto;
-        margin: 1.25rem 0;
-        border-collapse: collapse;
-        font-size: .94rem;
-        line-height: 1.6;
-        overflow-wrap: normal;
-      }
-      article th, article td {
-        padding: .62rem .72rem;
-        border: 1px solid var(--line);
-        text-align: left;
-        vertical-align: top;
-        min-width: 6.5rem;
-      }
-      article th { background: var(--bg-soft); white-space: nowrap; }
-      article td code { white-space: nowrap; }
-      article a > img { cursor: zoom-in; display: block; margin: 1.6rem auto .5rem; }
-      article p:has(> a > img) + p > em:only-child {
-        display: block;
-        color: var(--muted);
-        text-align: center;
-        font-size: .92rem;
-        line-height: 1.6;
-      }
-
-      article img {
-        max-width: 100%;
-        border-radius: 12px;
-        border: 1px solid var(--line);
-      }
-
-      pre {
-        margin: 1rem 0;
-        padding: .95rem 1rem;
-        border-radius: 10px;
-        border: 1px solid var(--line);
-        background: var(--code-bg) !important;
-        overflow: auto;
-      }
-
-      code {
-        font-family: "Courier Prime", ui-monospace, SFMono-Regular, Menlo, monospace;
-      }
-
-      :not(pre) > code {
-        font-size: .92em;
-        padding: .12em .35em;
-        border-radius: 6px;
-        border: 1px solid #e6dfd0;
-        background: #f5f1e8;
-      }
-
-      blockquote {
-        margin: 1rem 0;
-        padding: .25rem 0 .25rem .95rem;
-        border-left: 3px solid #cdbca0;
-        color: #5f5a52;
-      }
-
-      .tag-cloud {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .tag-cloud li a { margin-right: 4px; }
-
-      @media (max-width: 640px) {
-        .container { padding: 12px 10px 26px; }
-        .site-header,
-        .site-main,
-        .site-footer {
-          border-radius: 12px;
-        }
-        .site-header { padding: 18px 16px 15px; }
-        .site-main { padding: 18px 16px; }
-        .site-footer { padding: 12px 16px; }
-      }
-    </style>
+    {coverImage && (
+      <Fragment>
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={title} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={new URL(coverImage, Astro.site ?? Astro.url).href} />
+        <meta property="og:image:alt" content={coverAlt || title} />
+      </Fragment>
+    )}
+    <link rel="icon" href="/snow-peak.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="听雪人" href="/rss.xml" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('snow-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
   </head>
-  <body>
-    <div class="container">
-      <header class="site-header">
-        <h1 class="brand"><a href="/">tingxueren.com</a></h1>
-        <p class="tagline">reading && thinking</p>
-        <nav>
-          {navItems.map((item) => {
-            const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
-            return (
-              <a href={item.href} class={active ? 'active' : undefined}>{item.label}</a>
-            );
-          })}
+  <body id="top">
+    <a href="#main" class="skip">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="听雪人首页">
+          <img alt="" width="52" height="39" src="/snow-peak.svg" />听雪人
+        </a>
+        <nav aria-label="主导航">
+          {nav.map(item => <a href={item.href} aria-current={item.active ? 'page' : undefined}>{item.label}</a>)}
         </nav>
-      </header>
-      <main class="site-main">
-        <slot />
-      </main>
-      <footer class="site-footer">© tingxueren</footer>
-    </div>
+        <div class="tools">
+          <button type="button" class="icon-button" id="find" title="搜索文章（/）" aria-label="搜索文章" aria-haspopup="dialog"><Icon name="search" /></button>
+          <button type="button" class="icon-button" id="theme" aria-label="深色模式" title="切换深色模式">
+            <span class="day"><Icon name="moon" /></span><span class="night"><Icon name="sun" /></span>
+          </button>
+          <a href="/rss.xml" class="icon-button rss" title="订阅 RSS" aria-label="订阅 RSS"><Icon name="feed" /></a>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap foot">
+      <span>© {new Date().getUTCFullYear()} tingxueren</span>
+      <a href="/rss.xml"><Icon name="feed" size={15} /> RSS</a>
+      <a href="#top">回到顶部 <Icon name="up" size={15} /></a>
+    </footer>
+    <dialog id="finder" aria-label="搜索文章">
+      <div class="query">
+        <Icon name="search" />
+        <input type="search" placeholder="搜索文章、标签或年份" aria-label="关键词" autocomplete="off" autofocus />
+        <button type="button" class="icon-button" aria-label="关闭搜索"><Icon name="close" /></button>
+      </div>
+      <p role="status"></p>
+      <div class="matches"></div>
+    </dialog>
+    <script>
+      import '../scripts/reader';
+    </script>
   </body>
 </html>

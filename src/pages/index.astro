@@ -1,23 +1,92 @@
 ---
+import { getImage } from 'astro:assets';
+import lake from '../assets/winter-lake.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getAllPosts, paginate, getPostUrl, PER_PAGE } from '../utils/blog.js';
+import PostList from '../components/PostList.astro';
+import Pager from '../components/Pager.astro';
+import Icon from '../components/Icon.astro';
+import { getAllPosts, getPostUrl, paginate, dateOf, readTime } from '../utils/blog.js';
 
-const posts = await getAllPosts();
-const pager = paginate(posts, 1, PER_PAGE);
+const pager = paginate(await getAllPosts(), 1);
+const [lead, ...rest] = pager.items;
+const [heading, ...subtitle] = lead?.data.title.split('｜') ?? [];
+const background = await getImage({ src: lake, format: 'webp', quality: 89 });
 ---
-<BaseLayout title="tingxueren.com" currentPath={Astro.url.pathname}>
-  <ul class="post-list">
-    {pager.items.map((post) => (
-      <li>
-        <a href={getPostUrl(post)}>{post.data.title}</a>
-        <div class="meta">{post.data.date.toISOString().slice(0, 10)}</div>
-      </li>
-    ))}
-  </ul>
-  {pager.totalPages > 1 && (
-    <p class="pager">
-      <span></span>
-      <a href="/page/2/">下一页</a>
-    </p>
+<BaseLayout>
+  {lead && (
+    <section class="feature">
+      <img class="lake" src={background.src} width={lake.width} height={lake.height} fetchpriority="high" alt="" />
+      <div class="wrap">
+        <div class="lead">
+          <div class="byline">
+            <span class="latest">最新文章</span>
+            <time datetime={dateOf(lead).replaceAll('.', '-')}>{dateOf(lead)}</time>
+            <span class="duration">{readTime(lead)} 分钟阅读</span>
+          </div>
+          <h1 class:list={{ extended: heading.length > 20 }}>
+            <a href={getPostUrl(lead)}>{heading}{subtitle.length > 0 && <span>{subtitle.join('｜')}</span>}</a>
+          </h1>
+          <a href={getPostUrl(lead)} class="read">阅读全文 <Icon name="next" size={21} /></a>
+        </div>
+      </div>
+    </section>
   )}
+  <section class="wrap past">
+    <div class="section-title">
+      <h2>往期文章</h2>
+      <a href="/archives/">全部归档 <Icon name="enter" size={15} /></a>
+    </div>
+    <PostList posts={rest} />
+    <Pager pager={pager} />
+  </section>
 </BaseLayout>
+
+<style>
+  .feature { position: relative; isolation: isolate; background: var(--wash); overflow: hidden; }
+  .feature .wrap { display:flex; align-items:center; min-height:clamp(364px,29.5vw,484px); }
+  .lake {
+    position:absolute; z-index:-2; right:0; top:0; height:100%; width:100%;
+    object-fit:cover; object-position: 57% 49%;
+    filter: brightness(1.022) saturate(.76);
+    mask-image: linear-gradient(0deg,transparent,black 13%,black 87%, transparent);
+  }
+  .feature::before {
+    content:""; position:absolute; z-index:-1; inset:0;
+    background: linear-gradient(90deg,var(--wash) 0%,var(--wash) 20%,transparent 60%);
+  }
+  :global([data-theme="dark"]) .lake { filter: invert(.95) hue-rotate(198deg) brightness(1.56) saturate(.29); opacity:.68; }
+  .lead { width:56%; padding:55px 0 56px; }
+  .byline { display:flex; gap:16px; align-items:center; color:var(--quiet); font-size:13px; }
+  .latest { color: var(--accent); font-weight:600; letter-spacing:.13em; display:inline-flex; align-items:center; gap:10px; }
+  .latest::before { content:''; width:23px; height:2px; background:currentColor; }
+  .byline time { letter-spacing:.03em; }
+  .duration::before { content:'·'; margin-right:16px; }
+  h1 { font:700 clamp(35px,3.6vw,55px)/1.36 var(--serif); margin:22px 0 34px; letter-spacing:.025em; text-wrap:balance; }
+  h1.extended { font-size:clamp(27px,2.4vw,38px); }
+  h1 span { display:block; margin-top:10px; font:500 clamp(19px,1.58vw,24px)/1.62 var(--serif); letter-spacing:.035em; color:var(--sub); }
+  .read { display:inline-flex; align-items:center; gap:19px; font-size:15px; font-weight:550; letter-spacing:.08em; padding-bottom:6px; border-bottom:1px solid var(--ink); }
+  .read:hover { color: var(--accent); border-color:currentColor; }
+  .read :global(svg) { transition:transform .22s; }
+  .read:hover :global(svg) { transform:translateX(4px); }
+  .past { padding-block:44px 24px; }
+  @media(max-width:1000px) {
+    .feature::before { background:linear-gradient(90deg,var(--wash) 0%,var(--wash) 12%,transparent 70%); }
+    .lead { width:61% }
+    .lake {object-position: 83% 50%; height:min(100%,35vw);top:auto;bottom:0}
+  }
+  @media(min-width:1800px) {
+    .lake {width:1800px;right:calc((100% - 1800px) / 2);mask-image:linear-gradient(0deg,transparent,black 14%,black 88%,transparent),linear-gradient(90deg,transparent,black 12%,black 94%,transparent);mask-composite:intersect}
+  }
+  @media(max-width:760px) {
+    .feature .wrap { align-items:start; min-height:0; }
+    .lead { width:100%; padding:32px 0 clamp(123px,30vw,180px) }
+    .lake { width:100%; height:clamp(205px,46vw,300px); top:auto; bottom:0; object-position: 86% 50%; mask-image:linear-gradient(0deg,transparent,#000 14%,#000 67%,transparent); }
+    .feature::before { background:linear-gradient(110deg,var(--wash),transparent 70%); }
+    h1 { font-size:clamp(24px,7.4vw,40px); margin:14px 0 18px; }
+    h1 span { margin-top:7px; font-size:clamp(15px,4.3vw,20px); letter-spacing:0; }
+    .read {font-size:13px;gap:10px;padding-bottom:4px}
+    .byline { gap:11px; font-size:12px; }
+    .duration::before { margin-right:11px; }
+    .past { padding-top:29px; }
+  }
+</style>

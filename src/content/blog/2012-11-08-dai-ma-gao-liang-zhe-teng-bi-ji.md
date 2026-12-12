@@ -8,6 +8,8 @@ slug: dai-ma-gao-liang-zhe-teng-bi-ji
 legacyPath: 2012/11/08/dai-ma-gao-liang-zhe-teng-bi-ji
 comments: true
 draft: false
+coverImage: "/assets/blog/dai-ma-gao-liang-zhe-teng-bi-ji/cover-ink.webp"
+coverAlt: "笔墨在纸上留下深浅不同的彩色笔触。"
 ---
 
 这几天 wordpress 也搭建好了，就开始折腾了，别的配置都是比较简单的，基本上就是换主题，改插件的事情。不懂php也就没有大的改动，就是找了个能看的过去的主题用了个 cache 的插件优化了下，为了听音乐还在侧边栏贴上了个虾米播播，虾米的服务挺好的，赞一个。作为个程学猿还是想在 blog 上分享点代码的，代码显示的不好，连写字的心情都没有。折腾代码的高亮和漂亮的显示是最头疼的事情，还好最后找到了个基本完美的方案，在折腾 wordpress 的同时也研究了下 octopress 的代码高亮，写个日志以为记。

@@ -8,6 +8,8 @@ slug: install-dropbox-in-linux
 legacyPath: 2012/09/10/install-dropbox-in-linux
 comments: true
 draft: false
+coverImage: "/assets/blog/install-dropbox-in-linux/cover-ink.webp"
+coverAlt: "云影下的两只纸鹤隔水相望。"
 ---
 
 Dropbox 是个很神奇的工具，你可以用它来同步重要的文件，配置。可以放心的把文件放在云端，作为备份。Dropbox 有着齐全的平台覆盖，不但有 windows客户端，MAC 客户端，还有 ios 客户端，Android 客户端，最让我高兴的是还有 Linux 客户端，这点让我十分的欣赏。Dropbox 真正的实现了全平台覆盖，在不同的平台上都给人一致的体验。

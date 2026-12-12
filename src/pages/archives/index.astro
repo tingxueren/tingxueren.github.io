@@ -1,31 +1,29 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllPosts, getPostUrl } from '../../utils/blog.js';
-
+import { getAllPosts, getPostUrl, dateOf } from '../../utils/blog.js';
 const posts = await getAllPosts();
-
-const byYearMonth = posts.reduce((acc, p) => {
-  const y = String(p.data.date.getFullYear());
-  const m = String(p.data.date.getMonth() + 1).padStart(2, '0');
-  const key = `${y}-${m}`;
-  (acc[key] ||= []).push(p);
-  return acc;
-}, {});
-
-const yearMonths = Object.keys(byYearMonth).sort((a, b) => b.localeCompare(a));
+const years = [...new Set(posts.map(p => dateOf(p).slice(0,4)))];
 ---
-<BaseLayout title="归档 - tingxueren.com" currentPath={Astro.url.pathname}>
-  {yearMonths.map((ym) => (
-    <section>
-      <h2>{ym}</h2>
-      <ul class="post-list">
-        {byYearMonth[ym].map((post) => (
-          <li>
-            <a href={getPostUrl(post)}>{post.data.title}</a>
-            <span class="meta">{post.data.date.toISOString().slice(0, 10)}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+<BaseLayout title="文章归档 - 听雪人">
+  <div class="wrap inner">
+    <div class="section-title"><h1>文章归档</h1><span>共 {posts.length} 篇</span></div>
+    {years.map(year =>
+      <section>
+        <h2 id={`year-${year}`}>{year}</h2>
+        <ul role="list">
+          {posts.filter(p => dateOf(p).startsWith(year)).map(p =>
+            <li><a href={getPostUrl(p)}><time datetime={dateOf(p).replaceAll('.', '-')}>{dateOf(p).slice(5)}</time>{p.data.title}</a></li>
+          )}
+        </ul>
+      </section>
+    )}
+  </div>
 </BaseLayout>
+<style>
+  section { display:grid; grid-template-columns:16% 1fr; padding:30px 0; border-bottom:1px solid var(--line); }
+  h2 { font:normal 31px/1.36 var(--serif); color:var(--accent); margin:0; }
+  ul {list-style:none; padding:0; margin:0}
+  li a { display:flex; gap:34px; align-items:baseline; padding:10px 0; font-size:17px; }
+  time { color:var(--quiet); font-size:14px; white-space:nowrap }
+  @media(max-width:680px){ section{display:block; padding:22px 0} h2{font-size:24px;} li a{font-size:15px;gap:16px;} time{font-size:12px;} }
+</style>

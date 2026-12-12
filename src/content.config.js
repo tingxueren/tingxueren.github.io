@@ -10,7 +10,8 @@ const blog = defineCollection({
     legacyPath: z.string(),
     comments: z.boolean().optional(),
     draft: z.boolean().optional().default(false),
-    coverImage: z.string().optional()
+    coverImage: z.string().optional(),
+    coverAlt: z.string().optional()
   })
 });
 

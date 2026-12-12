@@ -8,6 +8,8 @@ slug: linux-chang-yong-wang-luo-gong-ju
 legacyPath: 2012/11/24/linux-chang-yong-wang-luo-gong-ju
 comments: true
 draft: false
+coverImage: "/assets/blog/linux-chang-yong-wang-luo-gong-ju/cover-ink.webp"
+coverAlt: "黄铜指南针和分规放在一幅标有红线的地图上。"
 ---
 
 既然享受了上网的便利，有时候就不得不忍受网络带来的痛苦。正上网看视频看的 high, 突然网页卡死了，刷新后网页都打不开，正聊 QQ 突然掉线了，想访问些国外网站发现输入域名后跳转到莫名其妙的网站，这时候你就要检查下自己的网络问题了。“工欲善其事，必先利其器”， Linux 下有很好用的网络工具，掌握了这些工具基本上就能找到网络出毛病的原因，自己动手修复了。

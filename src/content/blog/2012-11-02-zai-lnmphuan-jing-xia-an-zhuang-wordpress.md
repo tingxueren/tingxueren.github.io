@@ -8,6 +8,8 @@ slug: zai-lnmphuan-jing-xia-an-zhuang-wordpress
 legacyPath: 2012/11/02/zai-lnmphuan-jing-xia-an-zhuang-wordpress
 comments: true
 draft: false
+coverImage: "/assets/blog/zai-lnmphuan-jing-xia-an-zhuang-wordpress/cover-ink.webp"
+coverAlt: "叠放的木制活字盘旁有一方朱砂印泥。"
 ---
 
 买了vps后感觉总是让它在空跑很浪费资源的感觉，前期在上面安装了openvpn和ssh只

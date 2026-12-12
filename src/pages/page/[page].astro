@@ -1,34 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getAllPosts, paginate, getPostUrl, PER_PAGE } from '../../utils/blog.js';
+import PostList from '../../components/PostList.astro';
+import Pager from '../../components/Pager.astro';
+import { getAllPosts, paginate, PER_PAGE } from '../../utils/blog.js';
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
-  const total = Math.max(1, Math.ceil(posts.length / PER_PAGE));
+  const total = Math.ceil(posts.length / PER_PAGE);
   return Array.from({ length: total - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
 }
 
-const page = Number(Astro.params.page || '1');
-const posts = await getAllPosts();
-const pager = paginate(posts, page, PER_PAGE);
-if (page <= 1) return Astro.redirect('/');
+const pager = paginate(await getAllPosts(), Number(Astro.params.page));
 ---
-<BaseLayout title={`第 ${pager.current} 页 - tingxueren.com`} currentPath={Astro.url.pathname}>
-  <ul class="post-list">
-    {pager.items.map((post) => (
-      <li>
-        <a href={getPostUrl(post)}>{post.data.title}</a>
-        <div class="meta">{post.data.date.toISOString().slice(0, 10)}</div>
-      </li>
-    ))}
-  </ul>
-
-  <p class="pager">
-    {pager.current > 1 ? (
-      <a href={pager.current === 2 ? '/' : `/page/${pager.current - 1}/`}>上一页</a>
-    ) : (
-      <span></span>
-    )}
-    {pager.current < pager.totalPages && <a href={`/page/${pager.current + 1}/`}>下一页</a>}
-  </p>
+<BaseLayout title={`第 ${pager.current} 页 - 听雪人`}>
+  <div class="wrap inner">
+    <div class="section-title"><h1>往期文章</h1><span>第 {pager.current} 页</span></div>
+    <PostList posts={pager.items} />
+    <Pager pager={pager} />
+  </div>
 </BaseLayout>

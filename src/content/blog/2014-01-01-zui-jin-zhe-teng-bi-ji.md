@@ -8,6 +8,8 @@ slug: zui-jin-zhe-teng-bi-ji
 legacyPath: 2014/01/01/zui-jin-zhe-teng-bi-ji
 comments: true
 draft: false
+coverImage: "/assets/blog/zui-jin-zhe-teng-bi-ji/cover-ink.webp"
+coverAlt: "论文与拆开的电脑并排摆在书桌上。"
 ---
 
 最近论文写完了，不安分的心总是静不下来，又开始了一轮新的折腾。最近忙活的事情乱七八糟的，主要有下面的几件事：安装Arch， 重新投奔Arch旗下；申请到了Windows Azure的试用帐号，尝试国内的云服务；加入了WCG计划，开挖ripple币，貌似挖了那么久还不够电费的。

@@ -1,26 +1,29 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { getAllPosts } from '../../utils/blog.js';
-
-const posts = await getAllPosts();
 const tags = new Map<string, number>();
-for (const p of posts) {
-  for (const t of p.data.tags) tags.set(t, (tags.get(t) || 0) + 1);
+for (const post of await getAllPosts()) {
+  for (const t of post.data.tags) tags.set(t, (tags.get(t) || 0) + 1);
 }
-
-const list = [...tags.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const list = [...tags.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], 'zh-CN'));
 ---
-<BaseLayout title="标签 - tingxueren.com" currentPath={Astro.url.pathname}>
-  {list.length === 0 ? (
-    <p>暂无标签</p>
-  ) : (
-    <ul class="tag-cloud">
-      {list.map(([t, c]) => (
-        <li class="pill">
-          <a href={`/tags/${encodeURIComponent(t)}/`}>{t}</a>
-          <span class="meta">{c}</span>
-        </li>
-      ))}
+<BaseLayout title="标签 - 听雪人">
+  <div class="wrap inner">
+    <div class="section-title"><h1>标签</h1><span>共 {list.length} 个</span></div>
+    <ul role="list">
+      {list.map(([tag,n]) => <li><a href={`/tags/${encodeURIComponent(tag)}/`}>
+        <span>#</span>{tag}<small>{n} 篇</small><Icon name="enter" size={15} />
+      </a></li>)}
     </ul>
-  )}
+  </div>
 </BaseLayout>
+<style>
+  ul {padding:0; margin:18px 0; list-style:none; display:grid; grid-template-columns:repeat(3,1fr); column-gap:6%}
+  li a {display:flex;gap:9px;align-items:center; padding:21px 0; border-bottom:1px solid var(--line); font-size:17px;}
+  li span {color:var(--accent)}
+  small {margin-left:auto; color:var(--quiet); font-size:13px;}
+  a :global(svg) { color:var(--fine); }
+  @media(max-width:850px){ ul{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:570px){ ul{grid-template-columns:1fr} li a{padding:16px 0} }
+</style>

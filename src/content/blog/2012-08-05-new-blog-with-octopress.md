@@ -8,6 +8,8 @@ slug: new-blog-with-octopress
 legacyPath: 2012/08/05/new-blog-with-octopress
 comments: true
 draft: false
+coverImage: "/assets/blog/new-blog-with-octopress/cover-ink.webp"
+coverAlt: "老式印刷机旁摊着纸张和红色书签。"
 ---
 
 ## 新的 blog

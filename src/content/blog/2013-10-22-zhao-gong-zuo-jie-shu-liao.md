@@ -8,6 +8,8 @@ slug: zhao-gong-zuo-jie-shu-liao
 legacyPath: 2013/10/22/zhao-gong-zuo-jie-shu-liao
 comments: true
 draft: false
+coverImage: "/assets/blog/zhao-gong-zuo-jie-shu-liao/cover-ink.webp"
+coverAlt: "银杏树下停着自行车，书包旁放着一封信。"
 ---
 
 转眼 blog 又快四个月没有更新了，一方面原因是因为懒惰，另一方面原因是确实很忙感觉写个 blog 都没心情了。其实这几个月也发生了很多事情，blog 所用的 vps 也由yardvps 迁移到了 DigitalOcean, blog 的架构也由 LAMP 换成了 LNAMP， 其实就是瞎折腾。 不得不说 Digitalocean 的线路确实要比 yardvps 的线路强的多了，原来的半价买的 yardvps 平均来说一个月要抽风个一周，实在是烦了，转移到了 Digitalocean, 确实很不错，操作方便，也够便宜，最重要的是网络很稳定，不得不赞一个。

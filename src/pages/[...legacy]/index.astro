@@ -1,33 +1,77 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
+import { getPostUrl, dateOf, readTime } from '../../utils/blog.js';
+import '../../styles/article.css';
 
 export async function getStaticPaths() {
-  // Preview (Astro dev) should include drafts; production build should exclude drafts.
-  const includeDrafts = import.meta.env.DEV;
-  const posts = await getCollection('blog', ({ data }) => (includeDrafts ? true : !data.draft));
-  return posts.map((post) => ({
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  posts.sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+  return posts.map((post,i) => ({
     params: { legacy: post.data.legacyPath },
-    props: { post }
+    props: { post, newer: posts[i-1], older: posts[i+1] }
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
-const coverImg = post.data.coverImage;
+type Post = import('astro:content').CollectionEntry<'blog'>;
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter(h => h.depth === 2);
+const { title, tags, coverImage, coverAlt, description } = post.data;
+const sections = toc.length > 1;
+const [headline, ...subtitle] = title.split('｜');
 ---
-<BaseLayout
-  title={`${post.data.title} - tingxueren.com`}
-  description={post.data.description || post.data.title}
-  currentPath={Astro.url.pathname}
->
-  <article>
-    {coverImg && <img src={coverImg} alt={post.data.title} style="max-width: 100%; height: auto; border-radius: 12px; margin-bottom: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.15);" />}
-    <h1>{post.data.title}</h1>
-    <p class="meta">{post.data.date.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }).replace(',', '')}</p>
-    <Content />
-    {post.data.tags.length > 0 && (
-      <p class="meta">标签：{post.data.tags.join(' / ')}</p>
+<BaseLayout title={`${title} - 听雪人`} description={description || title} coverImage={coverImage} coverAlt={coverAlt}>
+  <div class="progress" aria-hidden="true"></div>
+  <article class:list={['wrap', 'post', { sections }]}>
+    <header class="intro">
+      <div class="post-info">
+        <time datetime={dateOf(post).replaceAll('.', '-')}>{dateOf(post)}</time>
+        <span>{readTime(post)} 分钟阅读</span>
+      </div>
+      <h1>{headline}</h1>
+      {subtitle.length > 0 && <p class="subhead">{subtitle.join('｜')}</p>}
+      {tags.length > 0 && <div class="topics">
+        {tags.map(tag => <a href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>)}
+      </div>}
+    </header>
+    {sections && (
+      <aside class="toc">
+        <details>
+          <summary><Icon name="list" size={17} /> 文章目录</summary>
+          <ol>
+            {toc.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </details>
+      </aside>
     )}
+    <div class="prose">
+      {coverImage && (
+        <a class="cover-link" href={coverImage}>
+          <img src={coverImage} alt={coverAlt || title} class="cover" width="1536" height="512" fetchpriority="high" />
+        </a>
+      )}
+      <Content />
+    </div>
+    <nav class="post-pager" aria-label="相邻文章">
+      {newer && <a href={getPostUrl(newer)}><span><Icon name="back" size={16} /> 较新一篇</span>{newer.data.title}</a>}
+      {older && <a class="older" href={getPostUrl(older)}><span>较早一篇 <Icon name="next" size={16} /></span>{older.data.title}</a>}
+    </nav>
   </article>
+  <template id="copy-controls">
+    <button type="button" class="copy-code" aria-label="复制代码">
+      <Icon name="copy" size={17} /><Icon name="tick" size={17} />
+    </button>
+    <span class="copy-status" role="status"></span>
+  </template>
+  <dialog id="lightbox" aria-label="放大查看图片">
+    <button type="button" class="icon-button" title="关闭" aria-label="关闭图片"><Icon name="close" /></button>
+    <img alt="" />
+    <a target="_blank" rel="noopener">查看原图 <Icon name="enter" size={14} /></a>
+  </dialog>
+  <script>
+    import '../../scripts/article';
+  </script>
 </BaseLayout>

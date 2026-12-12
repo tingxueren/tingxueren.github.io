@@ -1,6 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { checkCovers } from './check-covers.mjs';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 
@@ -34,7 +35,7 @@ for (const path of walk('src/content/blog')) {
     'Invalid legacyPath: ' + path);
   const route = '/' + slug + '/';
   assert(!posts.has(route), 'Duplicate legacyPath: ' + posts.get(route)?.path + ' and ' + path);
-  posts.set(route, { path, draft: draft.toLowerCase() === 'true', body: text.slice(header[0].length) });
+  posts.set(route, { path, header: header[0], draft: draft.toLowerCase() === 'true', body: text.slice(header[0].length) });
 }
 
 // Complete the walk before reading any generated file, including sitemap children.
@@ -49,7 +50,9 @@ function read(url) {
 const decode = value => decodeURIComponent(value.split(/[?#]/, 1)[0]).replaceAll('&amp;', '&');
 const xmlPaths = (xml, regex) => Array.from(xml.matchAll(regex), m => decode(new URL(m[1]).pathname));
 const feed = xmlPaths(read('/rss.xml'), /<item>[\s\S]*?<link>([^<]+)<\/link>/g);
-const maps = xmlPaths(read('/sitemap-index.xml'), /<loc>([^<]+)<\/loc>/g);
+const index = read('/sitemap-index.xml');
+const maps = xmlPaths(index, /<loc>([^<]+)<\/loc>/g);
+assert(maps.length, 'Empty sitemap index');
 const sitemap = new Set(maps.flatMap(url => xmlPaths(read(url), /<loc>([^<]+)<\/loc>/g)));
 assert(sitemap.has('/'), 'Missing homepage in sitemap');
 assert(feed.length && feed.length === new Set(feed).size, 'Empty or duplicate RSS entries');
@@ -84,4 +87,6 @@ for (const [route, post] of posts) {
   }
 }
 for (const url of assets) requireFile(url);
+const origin = new URL(index.match(/<loc>([^<]+)<\/loc>/)[1]).origin;
+await checkCovers({ posts, files, assets, read, walk, origin });
 console.log('Site OK: %d published, %d drafts excluded, %d local assets', feed.length, drafts.size, assets.size);

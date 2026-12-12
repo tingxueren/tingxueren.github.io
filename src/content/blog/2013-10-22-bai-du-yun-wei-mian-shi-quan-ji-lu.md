@@ -8,6 +8,8 @@ slug: bai-du-yun-wei-mian-shi-quan-ji-lu
 legacyPath: 2013/10/22/bai-du-yun-wei-mian-shi-quan-ji-lu
 comments: true
 draft: false
+coverImage: "/assets/blog/bai-du-yun-wei-mian-shi-quan-ji-lu/cover-ink.webp"
+coverAlt: "北京晨光中的面试桌，两把椅子隔桌相对。"
 ---
 
 今天终于功德圆满了，上午和百度的 HR 谈了会，因为三方还没到，就和百度签了 2 方，也算是给自己一个交代。基本上结果还是满意的，能去做自己想做的东西本身就是一种幸福，回想起来这几天的笔试面试，心情像过山车似的上下起伏，有兴奋，有紧张，有焦虑，有欣喜。一段经历往往就是这么令人印象深刻。

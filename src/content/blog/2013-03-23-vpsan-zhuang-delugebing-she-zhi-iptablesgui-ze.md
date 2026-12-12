@@ -8,6 +8,8 @@ slug: vpsan-zhuang-delugebing-she-zhi-iptablesgui-ze
 legacyPath: 2013/03/23/vpsan-zhuang-delugebing-she-zhi-iptablesgui-ze
 comments: true
 draft: false
+coverImage: "/assets/blog/vpsan-zhuang-delugebing-she-zhi-iptablesgui-ze/cover-ink.webp"
+coverAlt: "山涧的水流穿过木闸，推着水车转动。"
 ---
 
 昨天 HDC 的下载网站终于恢复了，换了个马甲 [hdwing.com](www.hdwing.com) 重新开始提供 PT 服务。原有的 HDC 的数据都还在，网站也迁移到了美国感觉靠谱多了，至少不用担心莫名其妙的被拔网线的问题了。登陆后看了下，除了 logo 更换了，其他的都是那么的熟悉，看到了自己的数据都还在，顿时泪流满面。

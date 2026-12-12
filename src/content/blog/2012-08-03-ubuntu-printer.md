@@ -8,6 +8,8 @@ slug: ubuntu-printer
 legacyPath: 2012/08/03/ubuntu-printer
 comments: true
 draft: false
+coverImage: "/assets/blog/ubuntu-printer/cover-ink.webp"
+coverAlt: "打印机吐出一张画着竹枝的纸，红色网线连向办公桌。"
 ---
 
 ## 目的

@@ -8,6 +8,8 @@ slug: hellow-world
 legacyPath: 2012/08/05/hellow-world
 comments: true
 draft: false
+coverImage: "/assets/blog/hellow-world/cover-ink.webp"
+coverAlt: "键盘缝隙间冒出新芽，旁边停着一只瓢虫。"
 ---
 ## 小测试
 

@@ -1,6 +1,6 @@
 ---
 name: tingxueren-blog
-description: 维护 tingxueren.com 的 Astro 个人博客。用于本仓库的文章撰写与迁移、截图脱敏复核、主题调整、正式版预览、发布、上线验收和故障处理。仅在涉及此博客时使用。
+description: 维护 tingxueren.com 的 Astro 个人博客。用于本仓库的文章撰写与迁移、水墨题图生成与换图、截图脱敏复核、主题调整、正式版预览、发布、上线验收和故障处理。仅在涉及此博客时使用。
 ---
 
 # 维护 tingxueren.com
@@ -23,6 +23,7 @@ description: 维护 tingxueren.com 的 Astro 个人博客。用于本仓库的�
 
 - 按 [写作示例](../../docs/publishing-flow.md) 和 [内容定义](../../src/content.config.js) 在 `src/content/blog/` 编辑 Markdown。记录问题、可复现步骤、验证结果和适用边界。保留作者的语气，区分实测与推测。
 - 新文章填写标题、带时区的日期、简述、标签和唯一的 `legacyPath`，例如 `2026/12/12/example`。正文从二级标题开始。修改旧文章时保留永久链接、原发布日期和仍在使用的图片路径。
+- 每篇新文章默认配一张独立的水墨题图。新写、补图或换图时读[题图指南](references/covers.md)，按正文选景、生成并导出成图，填写 `coverImage` 和 `coverAlt`。只改文字时沿用现有题图。
 - 先在私有目录处理图片。逐张放大检查地址栏、账号、设备编号、二维码、角落和文件元数据。敏感区域使用不可逆的遮盖。只把审核过的导出件放入 `public/assets/blog/<slug>/`，补充有意义的替代文字。
 - 草稿显式写 `draft: true`。公开仓库的所有已推送分支和历史都能被读取，`public/` 下的文件即使未被引用也会被复制。原图、私人草稿、部署和通知配置留在仓库外。
 - 调整主题时先查 `src/layouts/`、`src/pages/` 和 `src/utils/blog.js`。核对旧链接、窄屏表格、图片、代码、分页和归档。只改文案时保持主题、依赖锁和部署流程不变。
@@ -45,6 +46,8 @@ TZ=UTC KEYSTATIC_ENABLE=false npm run build
 node scripts/check-site.mjs
 node skills/tingxueren-blog/scripts/check-post.mjs 2026/12/12/hangzhou-telecom-iptv
 ```
+
+全站检查会核对已发布文章的题图、替代文字和分享信息，并报告疑似遗留的封面文件。按[题图指南](references/covers.md)处理提示。
 
 ## 4. 发布与验收
 

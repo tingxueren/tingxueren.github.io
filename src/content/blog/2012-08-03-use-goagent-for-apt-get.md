@@ -8,6 +8,8 @@ slug: use-goagent-for-apt-get
 legacyPath: 2012/08/03/use-goagent-for-apt-get
 comments: false
 draft: false
+coverImage: "/assets/blog/use-goagent-for-apt-get/cover-ink.webp"
+coverAlt: "装满包裹的小船沿运河驶向远处。"
 ---
 
 ## 简介

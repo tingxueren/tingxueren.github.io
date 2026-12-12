@@ -14,6 +14,8 @@ slug: hangzhou-telecom-iptv
 legacyPath: 2026/12/12/hangzhou-telecom-iptv
 comments: true
 draft: false
+coverImage: "/assets/blog/hangzhou-telecom-iptv/cover-ink.webp"
+coverAlt: "一根红色网线接在交换机上，电视里和窗外映出相同的西湖塔影。"
 ---
 
 2026 年 12 月 11–12 日 · 杭州 · 家庭网络实录

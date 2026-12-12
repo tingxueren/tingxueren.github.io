@@ -8,6 +8,8 @@ slug: zhe-teng-vpsshou-ji
 legacyPath: 2012/10/20/zhe-teng-vpsshou-ji
 comments: true
 draft: false
+coverImage: "/assets/blog/zhe-teng-vpsshou-ji/cover-ink.webp"
+coverAlt: "云海中的山顶有一座亮着红灯的通信站。"
 ---
 
 前几天闲逛网页发现了个网站上介绍的一个美国 vps 首月免费，兴冲冲的去注册，把玩了一个下午。环境什么都配置好的时候突然发现登陆不上了，然后就收到了邮件，只提供 3 个小时的免费试用时间，然后我的 vps 就被删除了。靠他大爷的，郁闷了，气的都要吐血了。

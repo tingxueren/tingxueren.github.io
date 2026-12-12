@@ -8,6 +8,8 @@ slug: today-is-sb
 legacyPath: 2012/11/29/today-is-sb
 comments: true
 draft: false
+coverImage: "/assets/blog/today-is-sb/cover-ink.webp"
+coverAlt: "实验室的桌面上散落着纸团、电线和打翻的墨水。"
 ---
 
 这两天遇到了很 SB 的事情，在脑袋冲动的情况下做出了很多 SB 的不理智的决定。记录下来，等以后再 SB 的时候拿出来看看。

@@ -8,6 +8,8 @@ slug: 2012nian-du-zong-jie
 legacyPath: 2012/12/27/2012nian-du-zong-jie
 comments: true
 draft: false
+coverImage: "/assets/blog/2012nian-du-zong-jie/cover-ink.webp"
+coverAlt: "冬日窗边的日记与时钟，窗外枝头挂着红柿。"
 ---
 
 转眼间又到了岁末，世界依然没有毁灭，世界末日原来只是个小笑话而已，连圣诞节都过了，看来可以踏实的迎接新的一年的到来了。一年就这么不知不觉的过去了，刚还感叹夏天热的要死，现在又在烦恼这不停下雨的冬日，日子就这么不经意的过。既然到了岁末就不能免俗，盘点下一年的得失展望下新的一年就是应有之意。
