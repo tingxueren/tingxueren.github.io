@@ -10,7 +10,7 @@
     "build:keystatic": "KEYSTATIC_ENABLE=true astro build",
     "preview": "astro preview",
     "migrate:posts": "node scripts/migrate-posts.mjs",
-    "validate:urls": "node scripts/validate-urls.mjs"
+    "validate:urls": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.2",

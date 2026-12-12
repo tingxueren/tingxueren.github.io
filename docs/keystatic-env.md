@@ -1,3 +1,5 @@
+> 历史方案。线上已下线常驻开发服务及 Keystatic 入口。日常写作请使用[本地预览](publishing-flow.md)。
+
 # Keystatic 环境变量与 GitHub mode 配置
 
 本文档用于 Astro + Keystatic 集成（`/keystatic/`）说明。

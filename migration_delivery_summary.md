@@ -8,7 +8,7 @@
 - [x] URL 对齐：文章 `/YYYY/MM/DD/title/`、分页 `/page/N/`、归档 `/archives/`、标签 `/tags/`
 - [x] 输出重定向片段：`nginx_rewrite.conf`
 - [x] 功能实现：首页、文章页、归档页（按“年-月”分组）、标签页、分页、RSS、sitemap、robots、代码高亮
-- [x] 发布脚本：`scripts/deploy.sh`（rsync 发布、发布前备份、回滚）
+- [x] 静态产物已改由独立部署端接收、备份和回滚。
 - [x] 本地构建验证：`npm run build` 成功
 - [x] `validation_report.md`：抽样 200 URL 做状态码/资源检查
 
@@ -22,18 +22,6 @@
 1. 是否需要按 Next 主题样式进行视觉复刻（当前默认不复刻，仅保证信息架构与 URL）。
 2. nginx 是否保留历史 `atom.xml` 入口（已提供 rewrite 到 `/rss.xml`）。
 
-## 一键执行
-```bash
-cd /home/mars/workspace/personal/tingxueren.github.io
-npm install
-npm run migrate:posts
-npm run build
-node scripts/validate-urls.mjs
-bash scripts/deploy.sh deploy
-```
+## 当前写作流程
 
-## 回滚
-```bash
-bash scripts/deploy.sh list-backups
-bash scripts/deploy.sh rollback <backup_name>
-```
+Hexo 数据迁移已经结束。新文章请按[写作与发布说明](docs/publishing-flow.md)操作。旧迁移命令会重写文章，不要用它进行日常发文。

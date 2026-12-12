@@ -1,3 +1,5 @@
+> 历史方案。线上已下线常驻开发服务及 Keystatic 入口。日常写作请使用[本地预览](publishing-flow.md)。
+
 # `/keystatic` 管理端安全方案
 
 `/keystatic` 是后台编辑入口，不应被公开索引或匿名访问。
