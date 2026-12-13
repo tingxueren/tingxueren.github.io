@@ -56,7 +56,7 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:14627:127.0.0.1:14627 my-blog-ho
 
 两个入口都能独立浏览。站内页面和资源使用根相对路径，canonical、分享地址、RSS 条目和站点地图统一指向 `https://tingxueren.com`。Pages 使用 GitHub Actions 作为发布源，环境只允许 `astro-migration` 分支。保持 Pages 自定义域名为空，勿将个人域名指向 Pages。
 
-按[发布检查单](../skills/tingxueren-blog/references/release.md)分别核验两端。两边的完成时间可能不同。服务器同步通知只覆盖服务器端，节点清单、凭证和恢复命令留在私有运维环境。
+两端可能在不同时间完成。同一次发布的通知按源码提交号汇总 VPS 校验结果和 GitHub Pages 部署结果，并列出两个访问入口。收到通知后，仍按[发布检查单](../skills/tingxueren-blog/references/release.md)分别核验公网内容。节点清单、凭证、通知配置和恢复命令留在私有运维环境。
 
 ## 失败处理
 
