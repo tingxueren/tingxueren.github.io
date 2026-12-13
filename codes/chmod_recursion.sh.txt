@@ -1,0 +1,4 @@
+#!/bin/sh
+find /home/example_user/Share -type d -exec chmod 755 {} \;
+find /home/example_user/Share -type f -exec chmod 644 {} \;
+chmod 777 /home/example_user/Share
